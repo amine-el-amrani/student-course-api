@@ -36,4 +36,19 @@ describe('Student-Course API integration', () => {
     const res = await request(app).delete(`/courses/${courseId}`);
     expect(res.statusCode).toBe(400);
   });
+
+  test('GET /students/:id should return student and their courses', async () => {
+    const res = await request(app).get('/students/1');
+    expect(res.statusCode).toBe(200);
+    expect(Array.isArray(res.body.courses)).toBe(true);
+  });
+
+  test('PUT /students/:id should update student details', async () => {
+    const res = await request(app)
+      .put('/students/1')
+      .send({ name: 'Alice Updated', email: 'alice.updated@example.com' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body.name).toBe('Alice Updated');
+    expect(res.body.email).toBe('alice.updated@example.com');
+  });
 });
