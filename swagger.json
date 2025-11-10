@@ -45,6 +45,29 @@
         ],
         "responses": { "200": { "description": "OK" }, "404": { "description": "Non trouvé" } }
       },
+      "put": {
+        "tags": ["Courses"], 
+        "summary": "Mettre à jour un cours",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "title": { "type": "string" }, "teacher": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Mis à jour" },
+          "400": { "description": "Paramètres invalides" },
+          "404": { "description": "Non trouvé" }
+        }
+      },
       "delete": {
         "tags": ["Courses"], 
         "summary": "Supprimer un cours",
