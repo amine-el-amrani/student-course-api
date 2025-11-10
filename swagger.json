@@ -6,7 +6,8 @@
     "description": "API pédagogique pour gérer étudiants et cours (no DB)"
   },
   "tags": [
-    { "name": "Courses", "description": "Gestion des cours" }
+    { "name": "Courses", "description": "Gestion des cours" },
+    { "name": "Students", "description": "Gestion des étudiants" }
   ],
   "paths": {
     "/courses": {
@@ -15,6 +16,7 @@
         "summary": "Liste des cours", 
         "responses": { "200": { "description": "OK" } } },
       "post": {
+        "tags": ["Courses"], 
         "summary": "Créer un cours",
         "requestBody": {
           "required": true,
@@ -36,6 +38,7 @@
     },
     "/courses/{id}": {
       "get": {
+        "tags": ["Courses"], 
         "summary": "Récupérer un cours",
         "parameters": [
           { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
@@ -43,6 +46,7 @@
         "responses": { "200": { "description": "OK" }, "404": { "description": "Non trouvé" } }
       },
       "delete": {
+        "tags": ["Courses"], 
         "summary": "Supprimer un cours",
         "parameters": [
           { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
@@ -50,6 +54,109 @@
         "responses": {
           "204": { "description": "Supprimé" },
           "404": { "description": "Non trouvé" }
+        }
+      }
+    }
+    ,
+    "/students": {
+      "get": {
+        "tags": ["Students"],
+        "summary": "Liste des étudiants",
+        "parameters": [
+          { "name": "name", "in": "query", "schema": { "type": "string" } },
+          { "name": "email", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "students": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Student" }
+                    },
+                    "total": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Students"],
+        "summary": "Créer un étudiant",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/StudentCreate" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Créé", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Student" }}}},
+          "400": { "description": "Paramètres invalides ou email dupliqué" }
+        }
+      }
+    },
+    "/students/{id}": {
+      "get": {
+        "tags": ["Students"],
+        "summary": "Récupérer un étudiant avec ses cours",
+        "parameters": [ { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } } ],
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "object", "properties": { "student": { "$ref": "#/components/schemas/Student" }, "courses": { "type": "array", "items": { "type": "object" } } } } } } },
+          "404": { "description": "Non trouvé" }
+        }
+      },
+      "put": {
+        "tags": ["Students"],
+        "summary": "Mettre à jour un étudiant",
+        "parameters": [ { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } } ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "name": { "type": "string" }, "email": { "type": "string" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Mis à jour", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Student" } } } },
+          "400": { "description": "Paramètres invalides ou email dupliqué" },
+          "404": { "description": "Non trouvé" }
+        }
+      },
+      "delete": {
+        "tags": ["Students"],
+        "summary": "Supprimer un étudiant",
+        "parameters": [ { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } } ],
+        "responses": {
+          "204": { "description": "Supprimé" },
+          "404": { "description": "Non trouvé" }
+        }
+      }
+    }
+  }
+  ,
+  "components": {
+    "schemas": {
+      "Student": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Alice" },
+          "email": { "type": "string", "example": "alice@example.com" }
+        }
+      },
+      "StudentCreate": {
+        "type": "object",
+        "required": ["name", "email"],
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string" }
         }
       }
     }
