@@ -141,3 +141,62 @@ exports.updateCourse = (req, res) => {
   if (teacher) course.teacher = teacher;
   return res.json(course);
 };
+
+/**
+ * @swagger
+ * /courses/{id}/students/{studentId}:
+ *  post:
+ *    summary: Ajouter un étudiant à un cours
+ *    parameters:
+ *      - name: id
+ *        in: path
+ *        required: true
+ *        schema:
+ *          type: integer
+ *      - name: studentId
+ *        in: path
+ *        required: true
+ *        schema:
+ *          type: integer
+ *    responses:
+ *      200:
+ *        description: Étudiant ajouté au cours
+ *      400:
+ *        description: Paramètres invalides
+ */
+exports.addStudentToCourse = (req, res) => {
+  const { id, studentId } = req.params;
+  const result = storage.enroll(studentId, id);
+  if (result.error) return res.status(400).json({ error: result.error });
+  return res.status(200).json({ success: true });
+};
+
+/**
+ * @swagger
+ * /courses/{id}/students/{studentId}:
+ *   delete:
+ *    summary: Retirer un étudiant d'un cours
+ *  parameters:
+ *     - name: id
+ *      in: path
+ *    required: true
+ *    schema:
+ *      type: integer
+ *    - name: studentId
+ *     in: path
+ *   required: true
+ *   schema:
+ *    type: integer
+ *   responses:
+ *    200:
+ *    description: Étudiant retiré du cours
+ *   400:
+ *   description: Paramètres invalides
+ */
+
+exports.removeStudentFromCourse = (req, res) => {
+  const { id, studentId } = req.params;
+  const result = storage.unenroll(studentId, id);
+  if (result.error) return res.status(400).json({ error: result.error });
+  return res.status(200).json({ success: true });
+};
