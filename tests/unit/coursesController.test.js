@@ -42,10 +42,9 @@ describe('coursesController (unit)', () => {
     const req = { params: { id: '1' }, body: { title: 'Physics' } };
     const res = mockRes();
     jest.spyOn(storage, 'get').mockReturnValue(existing);
-    jest.spyOn(storage, 'list').mockReturnValue([
-      existing,
-      { id: 2, title: 'Physics', teacher: 'Other' }
-    ]);
+    jest
+      .spyOn(storage, 'list')
+      .mockReturnValue([existing, { id: 2, title: 'Physics', teacher: 'Other' }]);
     coursesController.updateCourse(req, res);
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ error: 'Course title must be unique' });

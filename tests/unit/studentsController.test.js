@@ -49,7 +49,9 @@ describe('studentsController (unit)', () => {
   test('deleteStudent -> 400 when delete blocked by enrollment', () => {
     const req = { params: { id: '1' } };
     const res = mockRes();
-    jest.spyOn(storage, 'remove').mockReturnValue({ error: 'Cannot delete student: enrolled in a course' });
+    jest
+      .spyOn(storage, 'remove')
+      .mockReturnValue({ error: 'Cannot delete student: enrolled in a course' });
     studentsController.deleteStudent(req, res);
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ error: 'Cannot delete student: enrolled in a course' });
@@ -78,7 +80,7 @@ describe('studentsController (unit)', () => {
     const res = mockRes();
     jest.spyOn(storage, 'list').mockReturnValue([
       { id: 1, name: 'Alice', email: 'alice@example.com' },
-        { id: 2, name: 'Bob', email: 'bob@example.com' },
+      { id: 2, name: 'Bob', email: 'bob@example.com' }
     ]);
     studentsController.listStudents(req, res);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ total: 1 }));
