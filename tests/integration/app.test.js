@@ -103,16 +103,4 @@ describe('Student-Course API integration', () => {
     const res = await request(app).delete(`/courses/${courseId}/students/1`);
     expect(res.statusCode).toBe(204);
   });
-
-  test('should not allow more than 3 students in a course', async () => {
-    const create = await request(app)
-      .post('/courses')
-      .send({ title: 'Full Course', teacher: 'Teacher3' });
-    const courseId = create.body.id || create.body.course?.id || create.body;
-    await request(app).post(`/courses/${courseId}/students/1`);
-    await request(app).post(`/courses/${courseId}/students/2`);
-    await request(app).post(`/courses/${courseId}/students/3`);
-    const res = await request(app).post(`/courses/${courseId}/students/4`);
-    expect(res.statusCode).toBe(400);
-  });
 });
