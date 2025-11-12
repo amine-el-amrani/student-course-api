@@ -6,6 +6,7 @@ const {
   deleteStudent,
   updateStudent
 } = require('../controllers/studentsController');
+
 const r = e.Router();
 r.get('/', listStudents);
 r.get('/:id', getStudent);

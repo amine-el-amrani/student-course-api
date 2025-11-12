@@ -70,7 +70,9 @@ const s = require('../services/storage');
  */
 exports.listStudents = (req, res) => {
   let students = s.list('students');
-  const { name, email, page = 1, limit = 10 } = req.query;
+  const {
+    name, email, page = 1, limit = 10
+  } = req.query;
   if (name) students = students.filter((st) => st.name.includes(name));
   if (email) students = students.filter((st) => st.email.includes(email));
   const start = (page - 1) * limit;
