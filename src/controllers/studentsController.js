@@ -43,16 +43,6 @@ const s = require('../services/storage');
  *         schema:
  *           type: string
  *         description: Filter by email (partial match)
- *       - in: query
- *         name: page
- *         schema:
- *           type: integer
- *         description: Page number
- *       - in: query
- *         name: limit
- *         schema:
- *           type: integer
- *         description: Page size
  *     responses:
  *       200:
  *         description: A paginated list of students
