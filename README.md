@@ -2,54 +2,139 @@
 
 Projet pédagogique pour le module **Tests et Qualité** à l’Efrei.
 
-## Contexte
+## Contexte ⚙
 
 Ce projet back-end (Node.js/Express) sert de base pour l’évaluation finale du module.  
 L’objectif est d’améliorer la qualité du code et la couverture de tests à partir d’un projet existant.
 
-## Objectifs pour les étudiants
-
-- **Appliquer les standards de qualité** : linters (ESLint), formatage (Prettier), bonnes pratiques.
-- **Intégrer des outils d’analyse statique** : exemple : SonarQube, Codacy.
-- **Réaliser une revue de code collaborative** et la documenter.
-- **Mettre en place une suite de tests automatisés** (unitaires et intégration) avec Jest, Mocha ou Cypress.
-- **Intégrer les tests dans une pipeline CI/CD** (GitHub Actions).
-- **Gérer la couverture de tests**.
-- **Compléter la documentation technique** : installation, architecture, endpoints API, guides d’usage.
-- **Finaliser la documentation Swagger** (manuelle ou automatique).
-- **Fournir un dépôt Git propre, structuré et commenté**.
-
-## Fonctionnalités
+## Fonctionnalités 🧰
 
 - Gestion des étudiants et des cours (création, modification, suppression, inscription).
 - Règles métier : unicité email/titre, pagination, recherche, suppression protégée, etc.
 - API REST documentée avec Swagger.
 
-## À faire
+## Technologies 🔨
 
-- Corriger et compléter les tests existants.
-- Ajouter de nouveaux tests pour améliorer la couverture.
-- Mettre en place ESLint et Prettier.
-- Intégrer la vérification de qualité et les tests dans la CI.
-- Finaliser la documentation Swagger.
-- Intégrer Codacy comme outil d’analyse statique
-- Ajouter un template de Pull Request (.github/pull_request_template.md).
-- Produire une Pull Request bien documentée avec des messages de commits pertinents.
-- Rédiger une documentation technique complète (Markdown ou générateur).
-- Fournir un dépôt Git propre, lisible et bien organisé.
+- Nodejs / Javascript
+- Expressjs (API Rest)
+- Jest / Supertest (tests)
+- Husky (CI)
 
-## Démarrage rapide
+## Démarrage rapide ⚡
+
+Dans ce projet, j'utilises [pnpm](https://pnpm.io/) comme installateur de packages. Pour une installer simplifier, je conseil de l'installer !
+
+1. Installer les dépendances
 
 ```sh
 npm install
-npm run dev
+# ou
+pnpm i
 ```
 
-- Accès à la documentation Swagger : `/api-docs`
-- Lancer les tests : `npm test`
-- Linter : `npm run lint`
-- Formatage : `npm run format`
+2. Variables d'environnement
+
+```sh
+cp .env.example .env # copier
+```
+
+puis rentrez votre clé API:
+
+```sh
+# API
+PORT=3000
+
+# Codacy (analyse de code) https://app.codacy.com/gh/Math-Vov13/matheo-tests/settings/integrations
+CODACY_PROJECT_TOKEN=your-token-here
+```
+
+3. Une fois tout cela fait, vous pourrez lancer serveur
+
+```sh
+npm run dev # lancer le serveur (avec nodemon)
+# ou
+pnpm dev
+```
+
+## Ressources 📚
+
+### Chemins API
+
+Base de l'API http://localhost:3000
+
+1. Documentation Swagger `/api-docs`
+2. Cours `/courses`
+
+- `/` (GET / POST)
+- `/{courseId}` (GET / PUT / DELETE)
+
+3. Elèves `/students`
+
+- `/` (GET / POST)
+- `/{studentId}` (GET / PUT / DELETE)
+
+4. Inscription `/courses/{courseId}/students/{studentId}` (POST / DELETE)
+
+pour plus d'informations, se référer à la docs Swagger (auto-générée) [ici](./swagger.json)
+
+### Formatage du code et linter
+
+Linter:
+
+```sh
+npm run lint
+```
+
+Formatage:
+
+```sh
+npm run format
+```
+
+### Tests
+
+Lancer les tests
+
+```sh
+npm run test
+# ou
+npm run test:coverage
+```
+
+Lancer l'analyse de script Codacy ([avec clé API](https://www.codacy.com/signup-codacy))
+
+```sh
+export CODACY_PROJECT_TOKEN="your-token-here" # Linux/Macos - bash
+# ou
+$env:CODACY_PROJECT_TOKEN = "your-token-here" # Windows - Powershell
+
+npm run report:codacy
+```
+
+### Pipelines
+
+**Pre-commit**:
+
+```sh
+npm run husky
+```
+
+Husky se chargera de faire les tests en local avant de commit les changements sur Github. Plus pratique et plus sûr 😉
+
+**Github Actions**:
+
+- Effectuer les [tests](./.github/workflows/ci.yml)
+- Effectuer les [tests codacy](./.github/workflows/codacy.yml)
 
 ---
 
-**À vous de jouer pour améliorer la qualité et la fiabilité du projet !**
+### liens utile
+
+- **Eslint & prettier :** https://formation-web-33.fr/configurer-eslint-et-prettier-pour-un-code-propre-en-javascript/
+- **Auto-Swagger :** https://medium.com/@im_AnkitTiwari/swaggerizing-your-node-js-rest-api-a-step-by-step-guide-267255bf8bbe
+- **Codacy :** https://app.codacy.com/gh/Math-Vov13/matheo-tests/settings/integrations
+- **Husky :** https://typicode.github.io/husky/
+
+## Auteur
+
+- Mathéo Vovard

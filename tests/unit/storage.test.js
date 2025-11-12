@@ -6,7 +6,10 @@ beforeEach(() => {
 });
 
 test('should allow duplicate course title', () => {
-  const result = storage.create('courses', { title: 'Math', teacher: 'Someone' });
+  const result = storage.create('courses', {
+    title: 'Math',
+    teacher: 'Someone',
+  });
   expect(result.title).toBe('Math');
 });
 
@@ -17,13 +20,19 @@ test('should list seeded students', () => {
 });
 
 test('should create a new student', () => {
-  const result = storage.create('students', { name: 'David', email: 'david@example.com' });
+  const result = storage.create('students', {
+    name: 'David',
+    email: 'david@example.com',
+  });
   expect(result.name).toBe('David');
   expect(storage.list('students').length).toBe(4);
 });
 
 test('should not allow duplicate student email', () => {
-  const result = storage.create('students', { name: 'Eve', email: 'alice@example.com' });
+  const result = storage.create('students', {
+    name: 'Eve',
+    email: 'alice@example.com',
+  });
   expect(result.error).toBe('Email must be unique');
 });
 
@@ -43,4 +52,23 @@ test('should allow more than 3 students in a course', () => {
   storage.enroll(students[2].id, course.id);
   const result = storage.enroll(4, course.id);
   expect(result.success).toBe(true);
+});
+
+test('should allow deleting course with enrolled students (cascade)', () => {
+  const student = storage.list('students')[0];
+  const course = storage.list('courses')[0];
+  storage.enroll(student.id, course.id);
+  const result = storage.remove('courses', course.id);
+  expect(result).toBe(true);
+  expect(storage.list('courses').length).toBe(2);
+});
+
+test('should return false when deleting non-existent student', () => {
+  const result = storage.remove('students', 999);
+  expect(result).toBe(false);
+});
+
+test('should return false when deleting non-existent course', () => {
+  const result = storage.remove('courses', 999);
+  expect(result).toBe(false);
 });
