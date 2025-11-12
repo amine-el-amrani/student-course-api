@@ -45,3 +45,11 @@ jobs:
         with:
           name: coverage
           path: coverage
+
+      - name: Upload coverage to Codacy
+        if: secrets.CODACY_PROJECT_TOKEN != ''
+        env:
+          CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
+        run: |
+          # send coverage/coverage-final.json to Codacy
+          npx @codacy/coverage-reporter report -r coverage/coverage-final.json -t $CODACY_PROJECT_TOKEN
