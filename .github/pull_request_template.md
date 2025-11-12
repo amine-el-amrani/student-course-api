@@ -1,11 +1,9 @@
 # Pull request
 
-Réalisation du "A faire dans le README" principale
-
 ## Type de changement
 
 - [x] Correction des tests existants
-- [x] Ajout de nouveaux tests
+- [x] Ajout de nouveaux tests  
 - [x] Mise en place de ESLint et Prettier
 - [x] Intégration de qualité et test dans la CI
 - [x] Finalisation de la documentation Swagger
