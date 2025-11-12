@@ -80,7 +80,6 @@ Le coverage est généré automatiquement et le rapport se trouve dans `coverage
 ## Swagger / API docs
 
 - `swagger.json` contient la spécification exposée via `swagger-ui-express` à `/api-docs`.
-- Le serveur essaie de générer dynamiquement swagger via `swagger-jsdoc`; si la génération échoue, l'app sert le `swagger.json` statique (fallback implémenté).
 - Pour ajouter ou modifier les docs :
   - Mettre à jour `swagger.json`, ou
   - Ajouter/mettre à jour les JSDoc dans les controllers et régénérer.
