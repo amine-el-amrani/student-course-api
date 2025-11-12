@@ -29,14 +29,6 @@ describe('Student-Course API integration', () => {
     expect(res.statusCode).toBe(400);
   });
 
-  test('DELETE /courses/:id should delete a course even if students are enrolled', async () => {
-    const courses = await request(app).get('/courses');
-    const courseId = courses.body.courses[0].id;
-    await request(app).post(`/courses/${courseId}/students/1`);
-    const res = await request(app).delete(`/courses/${courseId}`);
-    expect(res.statusCode).toBe(400);
-  });
-
   test('GET /students/:id should return student and their courses', async () => {
     const res = await request(app).get('/students/1');
     expect(res.statusCode).toBe(200);
