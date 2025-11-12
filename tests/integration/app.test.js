@@ -51,4 +51,62 @@ describe('Student-Course API integration', () => {
     expect(res.body.name).toBe('Alice Updated');
     expect(res.body.email).toBe('alice.updated@example.com');
   });
+
+  test('GET /courses should return seeded courses', async () => {
+    const res = await request(app).get('/courses');
+    expect(res.statusCode).toBe(200);
+    expect(res.body.courses.length).toBe(3);
+    expect(res.body.courses[0].title).toBe('Math');
+  });
+
+  test('POST /courses should create a new course', async () => {
+    const res = await request(app)
+      .post('/courses')
+      .send({ title: 'Biology', teacher: 'Dr. Smith' });
+    expect(res.statusCode).toBe(201);
+    expect(res.body.title).toBe('Biology');
+  });
+
+  test('GET /courses/:id should return course and its students', async () => {
+    const res = await request(app).get('/courses/1');
+    expect(res.statusCode).toBe(200);
+    expect(Array.isArray(res.body.students)).toBe(true);
+  });
+
+  test('PUT /courses/:id should update course details', async () => {
+    const courses = await request(app).get('/courses');
+    const courseId = courses.body.courses[0].id;
+    const res = await request(app)
+      .put(`/courses/${courseId}`)
+      .send({ title: 'Math Updated', teacher: 'Mr. Updated' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body.title).toBe('Math Updated');
+    expect(res.body.teacher).toBe('Mr. Updated');
+  });
+
+  test('POST /courses/:id/students/:studentId should enroll a student in a course', async () => {
+    const create = await request(app).post('/courses').send({ title: 'Course', teacher: 'Teacher' });
+    const courseId = create.body.id || create.body.course?.id || create.body;
+    const res = await request(app).post(`/courses/${courseId}/students/1`);
+    expect(res.statusCode).toBe(201);
+    expect(res.body.success).toBe(true);
+  });
+
+  test('DELETE /courses/:id/students/:studentId should unenroll a student from a course', async () => {
+    const create = await request(app).post('/courses').send({ title: 'Course2', teacher: 'Teacher2' });
+    const courseId = create.body.id || create.body.course?.id || create.body;
+    await request(app).post(`/courses/${courseId}/students/1`);
+    const res = await request(app).delete(`/courses/${courseId}/students/1`);
+    expect(res.statusCode).toBe(204);
+  });
+
+  test('should not allow more than 3 students in a course', async () => {
+    const create = await request(app).post('/courses').send({ title: 'Full Course', teacher: 'Teacher3' });
+    const courseId = create.body.id || create.body.course?.id || create.body;
+    await request(app).post(`/courses/${courseId}/students/1`);
+    await request(app).post(`/courses/${courseId}/students/2`);
+    await request(app).post(`/courses/${courseId}/students/3`);
+    const res = await request(app).post(`/courses/${courseId}/students/4`);
+    expect(res.statusCode).toBe(400);
+  });
 });
