@@ -8,7 +8,9 @@
     "dev": "nodemon src/app.js",
     "test": "jest --runInBand",
     "lint": "eslint . --ext .js",
-    "format": "prettier --write ."
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "author": "EL AMRANI Amine",
   "license": "MIT",

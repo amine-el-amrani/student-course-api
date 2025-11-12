@@ -18,9 +18,7 @@
   "paths": {
     "/courses": {
       "get": {
-        "tags": [
-          "Courses"
-        ],
+        "tags": ["Courses"],
         "summary": "Liste des cours",
         "responses": {
           "200": {
@@ -29,9 +27,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Courses"
-        ],
+        "tags": ["Courses"],
         "summary": "Créer un cours",
         "requestBody": {
           "required": true,
@@ -47,10 +43,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "title",
-                  "teacher"
-                ]
+                "required": ["title", "teacher"]
               }
             }
           }
@@ -67,9 +60,7 @@
     },
     "/courses/{id}": {
       "get": {
-        "tags": [
-          "Courses"
-        ],
+        "tags": ["Courses"],
         "summary": "Récupérer un cours",
         "parameters": [
           {
@@ -91,9 +82,7 @@
         }
       },
       "put": {
-        "tags": [
-          "Courses"
-        ],
+        "tags": ["Courses"],
         "summary": "Mettre à jour un cours",
         "parameters": [
           {
@@ -136,9 +125,7 @@
         }
       },
       "delete": {
-        "tags": [
-          "Courses"
-        ],
+        "tags": ["Courses"],
         "summary": "Supprimer un cours",
         "parameters": [
           {
@@ -162,9 +149,7 @@
     },
     "/students": {
       "get": {
-        "tags": [
-          "Students"
-        ],
+        "tags": ["Students"],
         "summary": "Liste des étudiants",
         "parameters": [
           {
@@ -221,9 +206,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Students"
-        ],
+        "tags": ["Students"],
         "summary": "Créer un étudiant",
         "requestBody": {
           "required": true,
@@ -254,9 +237,7 @@
     },
     "/students/{id}": {
       "get": {
-        "tags": [
-          "Students"
-        ],
+        "tags": ["Students"],
         "summary": "Récupérer un étudiant avec ses cours",
         "parameters": [
           {
@@ -296,9 +277,7 @@
         }
       },
       "put": {
-        "tags": [
-          "Students"
-        ],
+        "tags": ["Students"],
         "summary": "Mettre à jour un étudiant",
         "parameters": [
           {
@@ -348,9 +327,7 @@
         }
       },
       "delete": {
-        "tags": [
-          "Students"
-        ],
+        "tags": ["Students"],
         "summary": "Supprimer un étudiant",
         "parameters": [
           {
@@ -374,9 +351,7 @@
     },
     "/courses/{id}/students/{studentId}": {
       "post": {
-        "tags": [
-          "Courses"
-        ],
+        "tags": ["Courses"],
         "summary": "Inscrire un étudiant à un cours",
         "parameters": [
           {
@@ -406,9 +381,7 @@
         }
       },
       "delete": {
-        "tags": [
-          "Courses"
-        ],
+        "tags": ["Courses"],
         "summary": "Retirer un étudiant d'un cours",
         "parameters": [
           {
@@ -459,10 +432,7 @@
         },
         "StudentCreate": {
           "type": "object",
-          "required": [
-            "name",
-            "email"
-          ],
+          "required": ["name", "email"],
           "properties": {
             "name": {
               "type": "string"

@@ -1,0 +1,22 @@
+{
+  "env": {
+    "node": true,
+    "es2021": true,
+    "jest": true
+  },
+  "extends": ["airbnb-base"],
+  "parserOptions": {
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "rules": {
+    "no-console": "off",
+    "comma-dangle": ["error", "never"],
+    "quotes": ["error", "single"],
+    "indent": ["error", 2],
+    "max-len": ["error", { "code": 200 }],
+    "linebreak-style": "off",
+    "no-plusplus": "off",
+    "eol-last": "off"
+  }
+}

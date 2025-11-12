@@ -5,7 +5,7 @@ const {
   getCourse,
   createCourse,
   deleteCourse,
-  updateCourse,
+  updateCourse
 } = require('../controllers/coursesController');
 
 const router = express.Router();

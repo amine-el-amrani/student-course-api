@@ -85,7 +85,9 @@ describe('Student-Course API integration', () => {
   });
 
   test('POST /courses/:id/students/:studentId should enroll a student in a course', async () => {
-    const create = await request(app).post('/courses').send({ title: 'Course', teacher: 'Teacher' });
+    const create = await request(app)
+      .post('/courses')
+      .send({ title: 'Course', teacher: 'Teacher' });
     const courseId = create.body.id || create.body.course?.id || create.body;
     const res = await request(app).post(`/courses/${courseId}/students/1`);
     expect(res.statusCode).toBe(201);
@@ -93,7 +95,9 @@ describe('Student-Course API integration', () => {
   });
 
   test('DELETE /courses/:id/students/:studentId should unenroll a student from a course', async () => {
-    const create = await request(app).post('/courses').send({ title: 'Course2', teacher: 'Teacher2' });
+    const create = await request(app)
+      .post('/courses')
+      .send({ title: 'Course2', teacher: 'Teacher2' });
     const courseId = create.body.id || create.body.course?.id || create.body;
     await request(app).post(`/courses/${courseId}/students/1`);
     const res = await request(app).delete(`/courses/${courseId}/students/1`);
@@ -101,7 +105,9 @@ describe('Student-Course API integration', () => {
   });
 
   test('should not allow more than 3 students in a course', async () => {
-    const create = await request(app).post('/courses').send({ title: 'Full Course', teacher: 'Teacher3' });
+    const create = await request(app)
+      .post('/courses')
+      .send({ title: 'Full Course', teacher: 'Teacher3' });
     const courseId = create.body.id || create.body.course?.id || create.body;
     await request(app).post(`/courses/${courseId}/students/1`);
     await request(app).post(`/courses/${courseId}/students/2`);
