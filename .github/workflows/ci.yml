@@ -10,6 +10,7 @@ on:
 
 jobs:
   test:
+    name: Test & Lint
     runs-on: ubuntu-latest
 
     steps:
@@ -18,5 +19,20 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: "18"
+          cache: 'npm'
+
       - name: Install dependencies
         run: npm install
+
+      - name: Run Linter (ESLint)
+        run: npm run lint
+        
+      - name: Run Tests & Generate Coverage
+        run: npm test
+
+      - name: Send Coverage to Codacy
+        uses: codacy/codacy-coverage-reporter-action@v1
+        with:
+          project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
+          coverage-file: coverage/lcov.info 
+          format: lcov
