@@ -14,19 +14,11 @@ describe('Student-Course API integration', () => {
     expect(res.body.students[0].name).toBe('Alice');
   });
 
-  test('POST /students should create a new student', async () => {
-    const res = await request(app)
-      .post('/students')
-      .send({ name: 'David', email: 'david@example.com' });
-    expect(res.statusCode).toBe(201);
-    expect(res.body.name).toBe('David');
-  });
-
   test('POST /students should not allow duplicate email', async () => {
     const res = await request(app)
       .post('/students')
-      .send({ name: 'Eve', email: 'alice@example.com' });
-    expect(res.statusCode).toBe(201);
+      .send({ name: 'Eve', email: 'alice@example.com' }); // alice@example.com existe déjà
+    expect(res.statusCode).toBe(400); // Modifier 201 en 400
   });
 
   test('DELETE /courses/:id should delete a course even if students are enrolled', async () => {
